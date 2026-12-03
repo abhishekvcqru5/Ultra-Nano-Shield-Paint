@@ -15,8 +15,10 @@
   var tocSidebar = document.getElementById('toc-sidebar');
   var tocBackdrop = document.getElementById('toc-backdrop');
   var tocOpenBtn = document.getElementById('toc-open-btn');
+  var jumpAllBtn = document.getElementById('jump-all-btn');
   var tocCloseBtn = document.getElementById('toc-close-btn');
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+  var jumpChips = Array.prototype.slice.call(document.querySelectorAll('.jump-chip'));
 
   var searchInput = document.getElementById('search-input');
   var searchClear = document.getElementById('search-clear');
@@ -89,6 +91,7 @@
   }
 
   if (tocOpenBtn) tocOpenBtn.addEventListener('click', openToc);
+  if (jumpAllBtn) jumpAllBtn.addEventListener('click', openToc);
   if (tocCloseBtn) tocCloseBtn.addEventListener('click', closeToc);
   if (tocBackdrop) tocBackdrop.addEventListener('click', closeToc);
 
@@ -165,6 +168,18 @@
         link.classList.add('is-active');
       } else {
         link.classList.remove('is-active');
+      }
+    });
+
+    jumpChips.forEach(function (chip) {
+      var href = chip.getAttribute('href');
+      if (href === '#' + activeId) {
+        if (!chip.classList.contains('is-active')) {
+          chip.classList.add('is-active');
+          chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      } else {
+        chip.classList.remove('is-active');
       }
     });
 
