@@ -80,6 +80,11 @@
     tocBackdrop.classList.add('is-visible');
     tocBackdrop.setAttribute('aria-hidden', 'false');
     if (tocOpenBtn) tocOpenBtn.setAttribute('aria-expanded', 'true');
+    if (jumpAllBtn) jumpAllBtn.setAttribute('aria-expanded', 'true');
+    var activeLink = tocSidebar.querySelector('.toc-link.is-active');
+    if (activeLink) {
+      activeLink.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   function closeToc() {
@@ -88,6 +93,7 @@
     tocBackdrop.classList.remove('is-visible');
     tocBackdrop.setAttribute('aria-hidden', 'true');
     if (tocOpenBtn) tocOpenBtn.setAttribute('aria-expanded', 'false');
+    if (jumpAllBtn) jumpAllBtn.setAttribute('aria-expanded', 'false');
   }
 
   if (tocOpenBtn) tocOpenBtn.addEventListener('click', openToc);
@@ -141,7 +147,7 @@
       progressBar.style.width = pct.toFixed(1) + '%';
     }
     if (backToTopBtn) {
-      if (scrollTop > 360) {
+      if (scrollTop > 300) {
         backToTopBtn.classList.add('is-visible');
       } else {
         backToTopBtn.classList.remove('is-visible');
