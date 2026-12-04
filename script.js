@@ -182,7 +182,11 @@
       if (href === '#' + activeId) {
         if (!chip.classList.contains('is-active')) {
           chip.classList.add('is-active');
-          chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          var container = chip.parentElement;
+          if (container) {
+            var targetLeft = chip.offsetLeft - container.clientWidth / 2 + chip.offsetWidth / 2;
+            container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
         }
       } else {
         chip.classList.remove('is-active');
